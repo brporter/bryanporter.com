@@ -4,8 +4,15 @@
 # Attaches to the shared external `web` network under alias `bryanporter`; the
 # edge Caddy reverse-proxies bryanporter.com/* here (see shared-infra/Caddyfile).
 # Watchtower redeploys automatically when CI pushes a new :latest to GHCR.
+x-log: &bounded
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "2"
+
 services:
   bryanporter:
+    logging: *bounded
     image: ${BRYANPORTER_IMAGE:-ghcr.io/brporter/bryanporter:latest}
     restart: unless-stopped
     labels:
