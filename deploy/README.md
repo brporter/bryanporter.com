@@ -28,6 +28,12 @@ the updated Caddyfile to `/opt/shared` (see the RAGBRAI deploy README).
 
 ## Ongoing updates
 
+Manual CI builds publish a SHA tag. Updating `latest` on a manual run requires
+the `publish_latest` input and the `main` branch. For a controlled window,
+set `BRYANPORTER_IMAGE` to the reviewed digest and
+`BRYANPORTER_WATCHTOWER=false`, then pull and recreate only `bryanporter`.
+Verify the homepage, static assets, and missing-page response before promotion.
+
 Edit the site on a branch, open a PR, and merge to `main`. CI rebuilds the image;
 Watchtower redeploys. No manual VM steps.
 
