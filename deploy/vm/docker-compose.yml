@@ -6,10 +6,10 @@
 # Watchtower redeploys automatically when CI pushes a new :latest to GHCR.
 services:
   bryanporter:
-    image: ghcr.io/brporter/bryanporter:latest
+    image: ${BRYANPORTER_IMAGE:-ghcr.io/brporter/bryanporter:latest}
     restart: unless-stopped
     labels:
-      - "com.centurylinklabs.watchtower.enable=true"
+      com.centurylinklabs.watchtower.enable: "${BRYANPORTER_WATCHTOWER:-true}"
     networks:
       web:
         aliases: [bryanporter]
