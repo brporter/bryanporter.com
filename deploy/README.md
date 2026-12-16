@@ -1,15 +1,13 @@
 # Homepage releases
 
-CI publishes image candidates to GHCR. Copy the digest from the successful
-workflow summary into `bryanporter.bryanporter` in [shared/images.json](https://github.com/brporter/shared/blob/main/images.json).
-Merge a separate PR there to deploy. Publishing a tag leaves production unchanged.
-[Shared](https://github.com/brporter/shared) owns production Compose files, routes and rollback.
+After a verified PR merges into main, CI publishes `ghcr.io/brporter/bryanporter` with the merge SHA and `latest` tags. Use the digest in the workflow summary for a reproducible release.
+
+Use Node 24 for unit tests.
+
+```sh
+node --test --experimental-test-coverage --test-coverage-include='assets/js/*.js' --test-coverage-lines=100
+docker build -t homepage .
+docker run --rm -p 127.0.0.1:8080:80 homepage
+```
 
 Verify the homepage, static assets and missing-page response.
-
-## DNS
-
-Point `bryanporter.com` apex **A** record → `52.159.112.202` (`shell.betaporter.dev`)
-and `www` → `shell.betaporter.dev`, replacing the GitHub Pages A records
-(185.199.108–111.153). Caddy auto-issues TLS. Then disable GitHub Pages on this repo.
-Full cutover checklist is in `photo-story/deploy/README.md`.
